@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LA28 Sport Conditions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, for team staff on their phones in a talk: clear, quick, trustworthy
+   IDEA a venue briefing card from the team's heat plan: sport, dates, flag, venues, then the day, the sport and the athlete
+   PICTURE WBGT through the day for the venue, flag bands behind, LA28 session windows marked; plus per-venue flag rows
+   COLOUR La Trobe red band, white ground, ink; heat and WBGT flag colours carry the data
+   TYPE Oswald (deck headings) + DM Sans (deck body)
+   LAYOUT red band with controls; section links; conditions + calendar; full-width day chart; profile grid; athlete groups; tips */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141414);--ink:light-dark(#1a1a1a,#f2f2f2);--mut:light-dark(#595959,#b4b4b4);--card:light-dark(#f3f3f3,#202020);--line:light-dark(#dedede,#333);--red:#e2231b;--redd:light-dark(#e2231b,#b81b14);--g:#4caf50;--y:#f2c200;--r:#e2231b;--k:light-dark(#1a1a1a,#000)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+html{scroll-padding-top:64px}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Oswald,"Arial Narrow",sans-serif;font-weight:600;line-height:1.05;letter-spacing:-.01em;margin:0}
+.band{padding:clamp(20px,3.5vw,44px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header{background:var(--redd);color:#fff}
+header h1{font-size:clamp(30px,5vw,46px);text-wrap:balance}
+header p{margin:6px 0 18px;max-width:60ch;opacity:.92}
+.ctl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:end}
+.seg{display:inline-flex;background:rgba(0,0,0,.22);border-radius:999px;padding:4px}
+.seg button{font:600 16px "DM Sans",sans-serif;border:0;background:none;color:#fff;min-height:44px;padding:0 18px;border-radius:999px;cursor:pointer}
+.seg button[aria-pressed=true]{background:#fff;color:#b81b14}
+.seg button:focus-visible,select:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.btn:focus-visible,.pill:focus-visible,nav a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+label.sel{display:block;font-size:14px;opacity:.9}
+select{display:block;width:100%;margin-top:4px;font:500 17px "DM Sans",sans-serif;min-height:48px;padding:0 14px;border-radius:10px;border:0;background:#fff;color:#1a1a1a}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:0 max(5vw,16px)}
+nav .wrap{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+nav a{flex:none;color:var(--ink);text-decoration:none;font-weight:500;font-size:15px;padding:12px 10px;min-height:44px;border-bottom:3px solid transparent}
+nav a:hover{border-bottom-color:var(--red)}
+main .grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+.sport{font-size:clamp(32px,5vw,50px);text-wrap:balance}
+.dates{font-size:18px;font-weight:700;margin:6px 0 0}
+.verdict{display:flex;gap:12px;align-items:center;margin:18px 0 6px;padding:12px 14px;border-radius:12px;background:var(--card)}
+.flag{flex:none;width:34px;height:34px;border-radius:8px}
+.verdict b{display:block;font-size:17px}
+.verdict span{color:var(--mut);font-size:15px}
+h2.sec{font-size:clamp(26px,3.4vw,34px);margin:0 0 6px}
+.lede{color:var(--mut);margin:0 0 14px;max-width:75ch}
+h3{font-size:22px;margin:26px 0 8px}
+section.part{border-top:1px solid var(--line);margin-top:clamp(28px,4vw,48px);padding-top:clamp(22px,3vw,36px)}
+.scale{display:grid;grid-template-columns:minmax(0,10.5em) minmax(0,1fr) 4.2em;gap:6px 10px;align-items:center}
+.scale .lab{font-size:14px;line-height:1.25}
+.scale .lab small{display:block;color:var(--mut);font-size:13px}
+.trk{position:relative;height:30px;border-radius:6px;overflow:hidden;display:flex}
+.trk i{display:block;height:100%;opacity:.28}
+.trk .sun{position:absolute;top:7px;height:16px;border-radius:8px;background:repeating-linear-gradient(45deg,rgba(226,35,27,.55) 0 4px,rgba(226,35,27,.25) 4px 8px)}
+.trk .dot{position:absolute;top:3px;width:24px;height:24px;margin-left:-12px;border-radius:50%;border:3px solid var(--bg);box-shadow:0 0 0 1px var(--ink)}
+.trk .na{position:absolute;inset:0;display:grid;place-items:center;font-size:13px;color:var(--mut);background:var(--card)}
+.wbgt{font-size:15px;margin:0 0 12px;padding:10px 12px;border-left:4px solid var(--red);background:var(--card);border-radius:0 10px 10px 0;max-width:68ch}
+.val{text-align:right;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.axis{position:relative;height:20px;font-size:13px;color:var(--mut)}
+.axis span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--mut);margin-top:10px}
+.key em{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:-2px;margin-right:6px;font-style:normal}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}
+.cal .wd{font-size:13px;color:var(--mut);font-weight:700}
+.cal .d{height:40px;border-radius:8px;display:grid;place-items:center;font-size:15px;font-variant-numeric:tabular-nums;background:var(--card);color:var(--mut)}
+.cal .d.on{background:var(--red);color:#fff;font-weight:700}
+.cal .d.cer{box-shadow:inset 0 0 0 2px var(--ink)}
+.cal .x{visibility:hidden}
+.calnote{font-size:14px;color:var(--mut);margin:8px 0 0}
+.venues{display:grid;gap:10px}
+.v{background:var(--card);border-radius:12px;padding:12px 14px}
+.v h4{margin:0;font-size:17px}
+.v p{margin:2px 0 0;font-size:15px;color:var(--mut)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{font-size:14px;padding:3px 10px;border-radius:999px;background:var(--bg);white-space:nowrap}
+.chip b{font-variant-numeric:tabular-nums}
+.hw{background:var(--k);color:#fff;border-radius:12px;padding:14px 16px;margin-top:18px;display:flex;gap:12px;align-items:flex-start}
+.hw svg{flex:none}
+/* day chart */
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.pill{font:500 15px "DM Sans",sans-serif;min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.pill[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,9.5em),1fr));gap:10px;margin-bottom:12px}
+.stat{background:var(--card);border-radius:12px;padding:10px 12px}
+.stat span{display:block;font-size:14px;color:var(--mut)}
+.stat b{font-size:clamp(22px,3vw,28px);font-variant-numeric:tabular-nums;white-space:nowrap}
+.stat i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:2px}
+.read{min-height:48px;font-size:15px;padding:8px 0;font-variant-numeric:tabular-nums}
+.read b{font-size:17px}
+.fig{position:relative;height:clamp(300px,42vw,400px);touch-action:pan-y}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fig text{font:13px "DM Sans",sans-serif;fill:var(--mut);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.sess{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.sess .chip{background:var(--card)}
+.note{font-size:14px;color:var(--mut);margin:10px 0 0;max-width:90ch}
+/* profile */
+.prof{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15em),1fr));gap:12px}
+.pc{background:var(--card);border-radius:12px;padding:14px 16px}
+.pc b{display:block;font-family:Oswald,sans-serif;font-weight:500;font-size:19px;margin-bottom:4px}
+.pc p{margin:0;font-size:15.5px}
+/* athletes */
+.grp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;background:var(--card);border-radius:14px;padding:16px 18px}
+.grp h4{font:500 19px Oswald,sans-serif;margin:0 0 6px}
+.grp p{margin:0;font-size:15.5px}
+.grp ul{margin:0;padding-left:18px;font-size:15.5px}
+.grp li{margin-bottom:4px}
+.grp .why{grid-column:1/-1;border-bottom:1px solid var(--line);padding-bottom:12px}
+.grp .why h4{font-size:22px}
+.warn{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--mut);margin:12px 0 0}
+.tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17em),1fr));gap:12px;margin-top:6px}
+.tip{border-top:4px solid var(--red);padding:12px 2px 0}
+.tip b{display:block;font-family:Oswald,sans-serif;font-weight:500;font-size:19px;margin-bottom:2px}
+.tip p{margin:0;font-size:15.5px}
+.btn{font:600 15px "DM Sans",sans-serif;min-height:44px;padding:0 16px;border-radius:10px;border:1.5px solid var(--ink);background:none;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+#email{background:var(--red);border-color:var(--red);color:#fff}
+.share{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.sendbox{margin-top:12px;padding:12px;border:1px solid var(--line);border-radius:10px}
+.sendbox p{margin:0 0 8px;font-size:14px;color:var(--mut)}
+.sendbox textarea{display:block;width:100%;font:16px/1.4 "DM Sans",sans-serif;color:var(--ink);background:none;border:1px solid var(--line);border-radius:8px;padding:8px;resize:vertical;margin-bottom:10px}
+footer{border-top:1px solid var(--line);font-size:14px;color:var(--mut)}
+footer p{margin:0 0 8px;max-width:95ch}
+@media(max-width:820px){main .grid{grid-template-columns:minmax(0,1fr)}.grp{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.ctl{grid-template-columns:minmax(0,1fr)}.seg{width:100%}.seg button{flex:1}.scale{grid-template-columns:minmax(0,1fr) 4em}.scale .lab{grid-column:1/-1;margin-top:6px}.scale .trk{grid-column:1}.axis{grid-column:1}}
+@media(prefers-reduced-motion:no-preference){.trk .dot{transition:left .45s ease}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+  <h1>LA28: conditions by sport</h1>
+  <p>Pick your Games and sport to see the venue, dates, heat through the day, what the sport adds, and what it means for your athletes.</p>
+  <div class="ctl">
+    <div class="seg" role="group" aria-label="Games">
+      <button id="bP" type="button" aria-pressed="true">Paralympic</button>
+      <button id="bO" type="button" aria-pressed="false">Olympic</button>
+    </div>
+    <label class="sel" for="sport">Sport<select id="sport"></select></label>
+  </div>
+</div></header>
+<nav aria-label="Sections"><div class="wrap">
+  <a href="#conditions">Conditions</a><a href="#day">Through the day</a><a href="#profile">Sport profile</a><a href="#athletes" id="navAth">Athletes</a><a href="#team">For your team</a>
+</div></nav>
+
+<main class="band"><div class="wrap">
+  <div class="grid" id="conditions">
+    <section>
+      <h2 class="sport" id="sName"></h2>
+      <p class="dates" id="sDates"></p>
+      <div class="share"><a class="btn" id="email" href="#"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>Email link</a><button class="btn" id="copy" type="button">Copy link</button></div>
+      <p class="note" id="shareNote" hidden></p>
+      <div class="sendbox" id="sendBox" hidden><p>Email app didn't open? Copy this message and paste it into an email or text.</p><textarea id="msg" readonly rows="7" aria-label="Message to send"></textarea><button class="btn" id="copyMsg" type="button">Copy message</button></div>
+      <div class="verdict"><div class="flag" id="vFlag"></div><div><b id="vHead"></b><span id="vSub"></span></div></div>
+      <h3>Heat risk by venue (WBGT, afternoon peak)</h3>
+      <p class="wbgt"><b>What is WBGT?</b> Wet Bulb Globe Temperature is the heat-stress measure used in sport. It rolls air temperature, humidity, sun and wind into one number that reflects how hard it is for the body to cool itself. It reads lower than the thermometer: in typical LA conditions a 29°C afternoon in the shade is about 23°C WBGT (red flag), and above 28°C WBGT (black flag) is extreme.</p>
+      <div class="scale" id="scale"></div>
+      <div class="key">
+        <span><em style="background:var(--ink)"></em>Shade estimate</span>
+        <span><em style="background:repeating-linear-gradient(45deg,rgba(226,35,27,.6) 0 3px,rgba(226,35,27,.25) 3px 6px)"></em>In direct sun (+2 to 4°C)</span>
+        <span><em style="background:var(--g)"></em>Green &lt;18</span><span><em style="background:var(--y)"></em>Yellow 18–23</span><span><em style="background:var(--r)"></em>Red 23–28</span><span><em style="background:#1a1a1a;box-shadow:0 0 0 1px var(--mut)"></em>Black &gt;28</span>
+      </div>
+      <div class="hw" id="hw"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v9.3a5 5 0 1 0 6 0V5a3 3 0 0 0-3-3z" fill="none" stroke="#fff" stroke-width="2"/><circle cx="12" cy="18" r="2.6" fill="#e2231b"/><path d="M12 9v8" stroke="#e2231b" stroke-width="2.6" stroke-linecap="round"/></svg><div id="hwT"></div></div>
+    </section>
+    <section>
+      <h3 style="margin-top:0">Competition days</h3>
+      <div class="cal" id="cal"></div>
+      <p class="calnote" id="calNote"></p>
+      <h3>Venues</h3>
+      <div class="venues" id="venues"></div>
+    </section>
+  </div>
+
+  <section class="part" id="day">
+    <h2 class="sec">Heat through the day</h2>
+    <p class="lede" id="dayLede">Typical WBGT hour by hour at the venue, with this sport's LA28 session times. Tap or drag across the chart to read any hour.</p>
+    <div class="pills" id="vpick" role="group" aria-label="Venue"></div>
+    <div class="stats" id="stats"></div>
+    <div class="read" id="read" aria-live="polite"></div>
+    <div class="fig" id="figwrap"><svg id="fig" role="img" aria-label="Estimated WBGT through the day"></svg></div>
+    <div class="sess" id="sess"></div>
+    <p class="note" id="dayNote"></p>
+  </section>
+
+  <section class="part" id="profile">
+    <h2 class="sec">Sport heat profile</h2>
+    <p class="lede">What this sport adds to the weather: how long athletes are exposed, how much heat they make, when they can cool, and what else to watch.</p>
+    <div class="prof" id="prof"></div>
+  </section>
+
+  <section class="part" id="athletes">
+    <h2 class="sec">Athlete considerations</h2>
+    <p class="lede" id="athLede">Heat risk differs by impairment. Choose an athlete group eligible for this sport.</p>
+    <div class="pills" id="gpick" role="group" aria-label="Athlete group"></div>
+    <div id="grp"></div>
+    <p class="warn"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="flex:none;margin-top:2px"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v6M12 16.5v.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>General prompts for planning with your support staff, not individual advice. Each athlete's response to heat differs.</p>
+  </section>
+
+  <section class="part" id="team">
+    <h2 class="sec">What it means for your team</h2>
+    <div class="tips" id="tips"></div>
+  </section>
+</div></main>
+
+<footer class="band"><div class="wrap">
+  <p><b>How these numbers were made.</b> Temperatures are 1991–2020 climate normals (daily high/low) at the nearest station for the month of competition. Peak WBGT is an afternoon shade estimate from the normal high and a typical dew point (16°C coastal/central, 14°C inland; monthly mean dew point outside Los Angeles), using the Stull (2011) wet-bulb approximation and WBGT = 0.7 × wet bulb + 0.3 × air temperature. The hourly curve spreads the normal low (about 6am) and high (about 3pm) across the day with a standard daily temperature shape and the same dew point; the sun band scales the +2–4°C sun effect with the height of the sun. Recent summers have run ~0.6–0.7°C above these normals. These are typical conditions, not forecasts: check daily forecasts during the Games.</p>
+  <p><b>Sources.</b> LA28 Olympic competition schedule by event (v4.1) and Paralympic competition schedule by event (v3.3), as of 26 October 2026, for dates, venues and session times (times shown are typical session windows; check the schedule for your event). Venue settings are our expectation and should be confirmed with LA28. Climate: Los Angeles Almanac and NOAA NCEI normals. Ozone: South Coast AQMD (2023 data); venue matching to monitoring areas is approximate. Flags: IAAF Competition Medical Guidelines (2013). Full detail in the LA28 Environmental Assessment Report, Centre for Sport and Human Performance Research, La Trobe University.</p>
+</div></footer>
+
+<script>
+{
+const OZ={
+ nw:[0,'Low','Northwest coastal LA: 0 days over the US ozone standard (2023).'],
+ sc:[0,'Low','South coastal LA: 0 days over the US ozone standard (2023).'],
+ c:[1,'Moderate','Central LA: 7 days over the US ozone standard (2023).'],
+ w:[2,'High','West San Gabriel Valley: 33 days over the US ozone standard (2023).'],
+ e:[2,'High','East San Gabriel Valley: 70 days over the US ozone standard (2023; approximate match).'],
+ sgv:[2,'High','San Gabriel Valley: 33–70 days over the US ozone standard (2023; approximate match).'],
+ i:[1,'Likely raised','Inland site not matched to a monitoring area; ozone is usually higher inland than at the coast.'],
+ n:[0,'Likely low','Near the coast; not matched to a monitoring area in the report.'],
+ x:[-1,'Not assessed','Outside Los Angeles County; not assessed in the report.'],
+ o:[-1,'Not assessed','Outside California; not assessed in the report.']
+};
+const A={
+ dtla:{n:'Downtown LA',st:'Downtown LA',jul:[28,18,22.5],aug:[29,19,23.1],oz:'c'},
+ expo:{n:'Exposition Park / USC',st:'Downtown LA',jul:[28,18,22.5],aug:[29,19,23.1],oz:'c'},
+ grif:{n:'Griffith Park',st:'Burbank',jul:[30,18,23.2],aug:[32,18,23.9],oz:'i'},
+ ingl:{n:'Inglewood',st:'Hawthorne',jul:[25,18,null],oz:'n'},
+ val:{n:'San Fernando Valley',st:'Van Nuys',jul:[33,18,24.6],oz:'i'},
+ univ:{n:'Universal City',st:'Burbank',jul:[30,18,23.2],oz:'i'},
+ riv:{n:'Pacific Palisades',st:'Westwood',jul:[25,17,20.9],oz:'nw'},
+ ven:{n:'Venice Beach',st:'Santa Monica',jul:[24,17,20.3],aug:[25,17,20.7],oz:'nw'},
+ car:{n:'Carson',st:'Torrance',jul:[25,17,20.9],aug:[26,17,21.2],oz:'sc'},
+ lb:{n:'Long Beach',st:'Long Beach',jul:[27,18,22.3],aug:[28,19,22.8],oz:'sc'},
+ port:{n:'Port of LA, San Pedro',st:'Torrance',jul:[25,17,20.9],oz:'sc'},
+ pas:{n:'Pasadena',st:'Pasadena',jul:[32,17,23.9],oz:'w'},
+ arc:{n:'Arcadia',st:'Pasadena',jul:[32,17,23.9],aug:[33,17,24.6],oz:'w'},
+ sem:{n:'South El Monte',st:'San Gabriel Valley',jul:[34,17,25.1],oz:'sgv'},
+ ind:{n:'City of Industry',st:'Whittier',jul:[31,16,23.5],oz:'e'},
+ pom:{n:'Pomona',st:'Claremont',jul:[32,16,24.2],oz:'i'},
+ ana:{n:'Anaheim',st:'no station',jul:null,oz:'x'},
+ scl:{n:'San Clemente',st:'modelled (WeatherSpark)',jul:[24,17,20.4],oz:'x'},
+ okc:{n:'Oklahoma City',st:'Will Rogers Airport',jul:[34,21,26.7],dp:18.5,oz:'o'},
+ nas:{n:'Nashville',st:'Nashville Intl',jul:[33,21,26.7],dp:20,oz:'o'},
+ stl:{n:'St. Louis',st:'Lambert Intl',jul:[32,22,26],dp:19.2,oz:'o'},
+ col:{n:'Columbus',st:'John Glenn Intl',jul:[30,19,23.9],dp:17.1,oz:'o'},
+ ny:{n:'New York',st:'Central Park',jul:[29,21,23.6],dp:16.6,oz:'o'},
+ sj:{n:'San Jose',st:'San Jose Intl',jul:[27,15,null],oz:'x'},
+ sd:{n:'San Diego',st:'San Diego Intl',jul:[24,19,20.4],dp:16.2,oz:'x'}
+};
+/* venue: [name, area, setting (out|in|water|tbc), note] */
+const LACC='LA Convention Center';
+const O=[
+ ['3x3 basketball',16,22,[['Valley Complex 3','val','out']]],
+ ['Archery',19,28,[['Carson Stadium','car','out']]],
+ ['Artistic gymnastics',15,25,[['DTLA Arena','dtla','in']]],
+ ['Artistic swimming',25,29,[['Long Beach Aquatics Center','lb','water']]],
+ ['Athletics (track and field)',15,24,[['LA Memorial Coliseum','expo','out']]],
+ ['Athletics (marathon)',29,30,[['Venice Beach Boardwalk (start)','ven','out','Finish location to be confirmed']]],
+ ['Athletics (race walk)',27,27,[['Course to be confirmed',null,'out']]],
+ ['Badminton',15,24,[['Galen Center','expo','in']]],
+ ['Baseball',13,19,[['Dodger Stadium','dtla','out']]],
+ ['Basketball',12,30,[['Intuit Dome','ingl','in']]],
+ ['Beach volleyball',15,29,[['Allianz Beach Arena','lb','out']]],
+ ['BMX freestyle',28,29,[['Valley Complex 1','val','out']]],
+ ['BMX racing',15,16,[['Valley Complex 4','val','out']]],
+ ['Boxing',15,30,[['Peacock Theater (preliminaries)','dtla','in'],['DTLA Arena (finals)','dtla','in']]],
+ ['Canoe slalom',14,22,[['OKC Whitewater Center','okc','water']]],
+ ['Canoe sprint',25,29,[['Marine Stadium','lb','water']]],
+ ['Cricket',12,29,[['Fairgrounds Cricket Stadium','pom','out']]],
+ ['Cycling road',19,23,[['Griffith Observatory and LA Zoo','grif','out','Road race finish, time trial'],['Venice Beach','ven','out','Road race start']]],
+ ['Cycling track',25,30,[['Carson Velodrome','car','in']]],
+ ['Diving',16,28,[['Rose Bowl Aquatics Center','pas','water']]],
+ ['Equestrian',15,29,[['Santa Anita Park','arc','out']]],
+ ['Fencing',15,23,[[LACC+' Hall 1','dtla','in']]],
+ ['Flag football',15,22,[['Exposition Park Stadium','expo','out']]],
+ ['Football (soccer)',10,29,[['New York','ny','out','Group stage; men\'s quarter-finals'],['Columbus','col','out','Group stage; men\'s quarter-finals'],['Nashville','nas','out','Group stage; quarter-finals'],['St. Louis','stl','out','Group stage; men\'s quarter-finals'],['San Jose','sj','out','Women\'s group stage and quarter-finals'],['San Diego','sd','out','Women\'s group and quarter-finals; a semi-final; men\'s bronze'],['Rose Bowl, Pasadena','pas','out','Women\'s quarter-final; a semi-final; finals 28–29 Jul']]],
+ ['Golf',19,29,[['Riviera Country Club','riv','out']]],
+ ['Handball',12,28,[['Long Beach Arena','lb','in']]],
+ ['Hockey',12,29,[['Carson Field','car','out']]],
+ ['Judo',15,22,[[LACC+' Hall 2','dtla','in']]],
+ ['Lacrosse',24,29,[['Exposition Park Stadium','expo','out']]],
+ ['Modern pentathlon',15,18,[['Valley Complex 2','val','out']]],
+ ['Mountain bike',17,18,[['Industry Hills MTB Course','ind','out']]],
+ ['Open water swimming',17,18,[['Belmont Shore','lb','water']]],
+ ['Rhythmic gymnastics',27,29,[['Galen Center','expo','in']]],
+ ['Rowing',15,22,[['Marine Stadium','lb','water']]],
+ ['Rowing (coastal beach sprints)',24,25,[['Belmont Shore','lb','water']]],
+ ['Rugby sevens',12,18,[['Carson Stadium','car','out']]],
+ ['Sailing',16,28,[['Belmont Shore','lb','water','Windsurfing and kite'],['Port of Los Angeles','port','water','Dinghy, skiff and multihull']]],
+ ['Shooting',15,24,[['Long Beach Target Shooting Hall','lb','in','Rifle and pistol'],['Whittier Narrows Clay Shooting Center','sem','out','Shotgun']]],
+ ['Skateboarding',18,27,[['Valley Complexes 1 and 2','val','out']]],
+ ['Softball',23,29,[['OKC Softball Park','okc','out']]],
+ ['Sport climbing',24,29,[['Long Beach Climbing Theater','lb','out']]],
+ ['Squash',15,24,[['Comcast Squash Center, Universal Studios','univ','tbc']]],
+ ['Surfing',15,18,[['Trestles State Beach','scl','water']]],
+ ['Swimming',22,30,[['2028 Stadium, Inglewood','ingl','in']]],
+ ['Table tennis',15,29,[[LACC+' Hall 3','dtla','in']]],
+ ['Taekwondo',26,29,[[LACC+' Hall 1','dtla','in']]],
+ ['Tennis',19,28,[['Carson Courts','car','out']]],
+ ['Trampoline',21,21,[['DTLA Arena','dtla','in']]],
+ ['Triathlon',15,20,[['Venice Beach','ven','out']]],
+ ['Volleyball',15,30,[['Honda Center, Anaheim','ana','in']]],
+ ['Water polo',12,23,[['Long Beach Aquatics Center','lb','water']]],
+ ['Weightlifting',25,29,[['Peacock Theater','dtla','in']]],
+ ['Wrestling',24,30,[[LACC+' Hall 2','dtla','in']]]
+];
+const P=[
+ ['Blind football',20,27,[['Allianz Beach Arena','lb','out']]],
+ ['Boccia',14,22,[[LACC+' Hall 2','dtla','in']]],
+ ['Goalball',13,21,[['Peacock Theater','dtla','in']]],
+ ['Para archery',19,26,[['Carson Field','car','out']]],
+ ['Para athletics (track and field)',16,27,[['LA Memorial Coliseum','expo','out']]],
+ ['Para athletics (marathon)',27,27,[['Venice Beach (start)','ven','out'],['LA Memorial Coliseum (finish)','expo','out']]],
+ ['Para badminton',22,27,[['Galen Center','expo','in']]],
+ ['Para canoe',24,26,[['Marine Stadium','lb','water']]],
+ ['Para climbing',24,27,[['Long Beach Climbing Theater','lb','out']]],
+ ['Para cycling road',22,26,[['LA Zoo (start and finish)','grif','out']]],
+ ['Para cycling track',16,19,[['Carson Velodrome','car','in']]],
+ ['Para equestrian',16,21,[['Santa Anita Park','arc','out']]],
+ ['Para judo',24,26,[[LACC+' Hall 2','dtla','in']]],
+ ['Para powerlifting',24,27,[['Peacock Theater','dtla','in']]],
+ ['Para rowing',18,20,[['Marine Stadium','lb','water']]],
+ ['Para swimming',17,26,[['Long Beach Aquatics Center','lb','water']]],
+ ['Para table tennis',16,26,[[LACC+' Hall 3','dtla','in']]],
+ ['Para taekwondo',23,25,[[LACC+' Hall 1','dtla','in']]],
+ ['Para triathlon',18,19,[['Venice Beach','ven','out']]],
+ ['Shooting Para sport',16,24,[['Long Beach Target Shooting Hall','lb','in']]],
+ ['Sitting volleyball',17,27,[['Long Beach Arena','lb','in']]],
+ ['Wheelchair basketball',16,27,[['DTLA Arena','dtla','in']]],
+ ['Wheelchair fencing',16,20,[[LACC+' Hall 1','dtla','in']]],
+ ['Wheelchair rugby',13,19,[['Galen Center','expo','in']]],
+ ['Wheelchair tennis',18,26,[['Carson Courts','car','out']]]
+];
+/* session windows [start,end,label] in local hours (decimal) from LA28 schedules by event */
+const SES={
+ "Blind football":[[10,15,"Day"],[17,22,"Evening"]],
+ "Boccia":[[10.25,15.25,"Day"],[16.75,21.75,"Evening"]],
+ "Goalball":[[9,12,"Morning"],[13.5,16.75,"Afternoon"],[18,22,"Evening"]],
+ "Para archery":[[9,13.5,"Morning"],[13,15.5,"Afternoon"],[17,23,"Evening"]],
+ "Para athletics (track and field)":[[9.5,13,"Morning"],[18,21.5,"Evening"]],
+ "Para athletics (marathon)":[[8,13,"Race"]],
+ "Para badminton":[[8,14.75,"Day"],[16,23.5,"Evening"]],
+ "Para canoe":[[9,12.25,"Morning"]],
+ "Para climbing":[[9.25,12.25,"Morning"],[17.25,21,"Evening"]],
+ "Para cycling road":[[9,18.67,"Races (finish 1pm–6:40pm)"]],
+ "Para cycling track":[[10,16,"Day"]],
+ "Para equestrian":[[8,12.25,"Morning"],[15,21,"Afternoon–evening"]],
+ "Para judo":[[10,13,"Morning"],[15,18.5,"Afternoon"]],
+ "Para powerlifting":[[11,15,"Day"],[15.5,18.5,"Afternoon"],[20,23,"Evening"]],
+ "Para rowing":[[9.5,11.75,"Morning"]],
+ "Para swimming":[[9.5,12.5,"Heats"],[17.5,21.5,"Finals"]],
+ "Para table tennis":[[10,15.5,"Day"],[17,22.5,"Evening"]],
+ "Para taekwondo":[[9.5,15.5,"Day"],[16.5,23.67,"Evening"]],
+ "Para triathlon":[[8,15.5,"Races"]],
+ "Shooting Para sport":[[8.75,16,"Day"],[14,20.5,"Afternoon–evening"]],
+ "Sitting volleyball":[[11,15,"Day"],[17,21,"Evening"]],
+ "Wheelchair basketball":[[10,15.25,"Day"],[16,20,"Evening"],[21.5,23.25,"Late"]],
+ "Wheelchair fencing":[[9,15.1,"Day"],[15.5,22.83,"Evening"]],
+ "Wheelchair rugby":[[9.5,14.75,"Day"],[16.25,20.17,"Evening"]],
+ "Wheelchair tennis":[[11.5,21,"Order of play"]],
+ "3x3 basketball":[[14,16,"Afternoon"],[17.5,19.5,"Evening"],[21,23.5,"Late"]],
+ "Archery":[[9.5,13.1,"Morning"],[16,19,"Afternoon"],[19.5,23.25,"Evening"]],
+ "Artistic gymnastics":[[9.75,14.5,"Day"],[15,18.5,"Afternoon"],[17.25,23.1,"Evening"]],
+ "Artistic swimming":[[10.75,13.25,"Late morning"]],
+ "Athletics (track and field)":[[9,14,"Morning"],[14.1,20.25,"Afternoon–evening"]],
+ "Athletics (marathon)":[[7.25,10.25,"Race"]],
+ "Athletics (race walk)":[[7.5,11.6,"Race"]],
+ "Badminton":[[8,13.1,"Morning"],[14,17.4,"Afternoon"],[16,23.4,"Evening"]],
+ "Baseball":[[11,14,"Day"],[19,22.5,"Night"]],
+ "Basketball":[[12,16.25,"Day"],[18,19.75,"Evening"],[21.5,23.25,"Late"]],
+ "Beach volleyball":[[9,12,"Morning"],[14,18,"Afternoon"],[19,23,"Evening"]],
+ "BMX freestyle":[[10.5,13.8,"Late morning"]],
+ "BMX racing":[[10.5,13,"Late morning"]],
+ "Boxing":[[12,15.2,"Day"],[18,22.2,"Evening"]],
+ "Canoe slalom":[[9,13.2,"Morning (Oklahoma time)"]],
+ "Canoe sprint":[[9,13.5,"Morning"]],
+ "Cricket":[[9,13,"Morning"],[18,21.5,"Evening"]],
+ "Cycling road":[[9,16.25,"Races"]],
+ "Cycling track":[[8.75,12.6,"Morning"],[12,16.75,"Afternoon"]],
+ "Diving":[[10,12.5,"Morning"],[14,17.5,"Afternoon"]],
+ "Equestrian":[[8,12,"Morning"],[16.25,22,"Afternoon–evening"]],
+ "Fencing":[[9,14.8,"Day"],[17.5,22.9,"Evening"]],
+ "Flag football":[[12.5,17.5,"Afternoon"],[19,22.25,"Evening"]],
+ "Golf":[[8,18.5,"Rounds"]],
+ "Handball":[[9,12.5,"Morning"],[14,17.5,"Afternoon"],[19,22.5,"Evening"]],
+ "Hockey":[[9,14,"Morning"],[17,22,"Evening"]],
+ "Judo":[[10,14,"Morning"],[16,19,"Afternoon"]],
+ "Lacrosse":[[11.5,15,"Midday"],[18.5,22,"Evening"]],
+ "Modern pentathlon":[[9,13.5,"Morning"]],
+ "Mountain bike":[[10,12.5,"Morning"]],
+ "Open water swimming":[[11,14,"Midday"]],
+ "Rhythmic gymnastics":[[12.5,15.75,"Afternoon"],[17.5,20.75,"Evening"]],
+ "Rowing":[[9,11.8,"Morning"]],
+ "Rowing (coastal beach sprints)":[[8.5,12.25,"Morning"],[14,16.8,"Afternoon"]],
+ "Rugby sevens":[[10,16,"Day"],[16,21.5,"Evening"]],
+ "Sailing":[[14,20,"Afternoon races"]],
+ "Shooting":[[9.5,17.25,"Shotgun"],[9.5,14,"Rifle/pistol day"],[13.75,21,"Rifle/pistol evening"]],
+ "Skateboarding":[[10.5,13.7,"Morning"],[17,23,"Evening"]],
+ "Sport climbing":[[9,11.7,"Morning"],[13.75,15.4,"Afternoon"],[18.75,20,"Evening"]],
+ "Squash":[[19.5,23.5,"Evening"]],
+ "Surfing":[[7.5,18,"Contest day"]],
+ "Swimming":[[9.5,11.5,"Heats"],[15,16.5,"One final"],[18,20,"Finals"]],
+ "Table tennis":[[10,15,"Day"],[14,18,"Afternoon"],[19.5,23.25,"Evening"]],
+ "Taekwondo":[[9,13,"Morning"],[15,18,"Afternoon"],[19.5,23,"Evening"]],
+ "Tennis":[[11,20,"Day"],[18.5,24,"Night"]],
+ "Trampoline":[[12.5,15.25,"Men"],[20,22.75,"Women"]],
+ "Triathlon":[[7.5,10.2,"Race"]],
+ "Volleyball":[[9,11.5,"Morning"],[13,15.5,"Afternoon"],[17,19.5,"Evening"],[21,23.5,"Late"]],
+ "Water polo":[[10,13,"Morning"],[14.5,17.5,"Afternoon"],[19,22,"Evening"]],
+ "Weightlifting":[[14.2,19,"Afternoon"],[20.8,23,"Evening"]],
+ "Wrestling":[[11,14.25,"Day"],[19,22.5,"Evening"]]
+};
+const SESNOTE={"Football (soccer)":"Most kick-off times are still to be announced by LA28.","Softball":"Softball sessions are in Oklahoma City; check the LA28 schedule for local start times.","Canoe slalom":"Times are Oklahoma City local time.","Rugby sevens":"Typical windows; check the schedule for each day."};
+/* sport profiles: [exposure, heat load, cooling chances, also watch] */
+const PRO={
+ "Blind football":["Outdoor matches on sand at a beach stadium; day (10am–3pm) and evening (5–10pm) sessions.","High-intensity running on sand; eyeshades and padded headgear hold heat in.","Half-time and stoppages. Players can't see shade or bottles, so staff must bring cooling to them.","Sand heats in the afternoon sun; sighted goalkeepers and guides (callers) are exposed for the whole match."],
+ "Boccia":["Indoor; long sessions of 4–5 hours.","Little physical work, but many athletes have severe impairments that limit heat loss.","Between ends. Keep cooling within reach of athletes who can't move to it.","Sport assistants and coaches; travel and waiting outside in the heat."],
+ "Goalball":["Indoor; sessions from 9am to 10pm.","Explosive dives and throws in padded kit and eyeshades.","Half-time and team time-outs.","Athletes can't see cooling on the bench: put bottles and towels in fixed, known spots."],
+ "Para archery":["Outdoor, open field at Carson; mornings (from 9am) and evenings (5–11pm).","Low physical work, but long exposure standing or seated in full sun; heat and sweat affect fine control.","Shade between ends; cold towels for neck and hands.","Wheelchair frames and dark clothing heat in the sun."],
+ "Para athletics (track and field)":["Outdoor stadium; morning (9:30am–1pm) and evening (6–9:30pm) sessions avoid the afternoon peak.","Sprints and throws are short; 1500 m and longer and wheelchair racing produce the most heat. Warm-up track and call room are often in the sun.","Pre-cool before the call room; cool in the call room and straight after racing.","The track surface and racing chairs heat in the sun; guides run the full race too."],
+ "Para athletics (marathon)":["Starts 8am at Venice Beach and finishes at the Coliseum; up to 5 hours on course as the day warms.","The highest sustained heat production of any Para event.","Pre-cool before the start; drinks and spraying on course; cool immediately at the finish.","The course moves from the cool coast to warmer downtown; guides must be acclimatised too."],
+ "Para badminton":["Indoor; long day (8am–3pm) and evening (4–11:30pm) sessions.","Fast repeated efforts; wheelchair players push and turn constantly.","Change of ends and intervals: towel and drink at each break.","Air movement is kept low for the shuttle, so halls can feel warm and still."],
+ "Para canoe":["On the water at Marine Stadium; morning sessions (9am–12:15pm) before the afternoon peak.","Short, maximal 200 m races; most heat exposure comes from waiting and warming up on the water.","Little shade at the start; cool before launching and straight after racing.","Reflected sun off the water; insensate skin on hot boat seats."],
+ "Para climbing":["Outdoor wall in Long Beach; morning (9:15am–12:15pm) and evening (5:15–9pm) sessions.","Short intense climbs; sweaty hands reduce grip.","Isolation and transit zones between climbs: shade and cold towels.","Holds and wall heat in sun; prosthetic liners collect sweat."],
+ "Para cycling road":["Road races and time trials around Griffith Park; races start 9am and some finish after 6pm.","Long sustained efforts; little airflow on climbs.","Pre-cool, ice in jerseys, bottles from feed zones; cool down right after finishing.","Handcyclists ride low, close to hot tarmac; tandem pilots carry the same load."],
+ "Para cycling track":["Indoor velodrome at Carson; sessions 10am–4pm.","Short maximal efforts with long waits in the infield.","Infield cooling between rounds: fans and cold towels.","Velodromes are often kept warm (about 26–28°C) for faster times."],
+ "Para equestrian":["Outdoor arena at Santa Anita (inland Arcadia); morning (8am–12:15pm) and afternoon–evening (3–9pm) sessions.","Low physical work for riders, but jackets, helmets and long exposure; horses carry a heat load too.","Shade and cooling before and after each test; ask about jacket waivers on hot days.","One of the hottest venues, with more ozone inland; horses need their own cooling plan."],
+ "Para judo":["Indoor; morning (10am–1pm) and afternoon (3–6:30pm) sessions.","Intense grappling in a heavy gi; making weight raises the risk if athletes start dehydrated.","Between contests; bring cooling to the warm-up area.","Athletes with vision impairment need guiding to cooling and fluids."],
+ "Para powerlifting":["Indoor; three sessions a day between 11am and 11pm.","Very short lifts, low heat load.","Warm-up room between attempts.","Making weight before weigh-in; travel to and from the venue in the heat."],
+ "Para rowing":["On the water at Marine Stadium; morning sessions (9:30–11:45am).","Hard 2,000 m races.","Pre-cool before boating; cool straight after racing.","Reflected sun and little shade at the start; insensate skin on hot seats."],
+ "Para swimming":["Outdoor pool at Long Beach; heats 9:30am–12:30pm, finals 5:30–9:30pm.","The water cools during racing, but warm-ups, call rooms and the pool deck add heat.","Shade on deck, swim-down in the pool, cold towels between heats and finals.","Hot deck surfaces for athletes with insensate skin; long days in strong sun."],
+ "Para table tennis":["Indoor; day (10am–3:30pm) and evening (5–10:30pm) sessions.","Short rallies, moderate heat load.","Between games: towel breaks and drinks.","Long days at the venue and travel in the heat."],
+ "Para taekwondo":["Indoor; day (9:30am–3:30pm) and evening (4:30–11:40pm) sessions.","Intense bouts in body protectors and headgear.","Between bouts.","Making weight; late finishes cut into sleep."],
+ "Para triathlon":["Venice Beach; races start 8am and run past midday across all classes.","Sustained effort of roughly an hour or more across swim, bike and run.","Pre-cool; cool in transition and with spray on the run course.","The road heats as the morning goes on; guides and wheelchair (PTWC) athletes on hot tarmac."],
+ "Shooting Para sport":["Indoor hall at Long Beach; day and afternoon–evening sessions.","Very low physical work; heart rate and steadiness matter.","Fluids and a comfortable hall between relays.","Heavy shooting jackets trap heat; travel to the venue."],
+ "Sitting volleyball":["Indoor arena at Long Beach; day (11am–3pm) and evening (5–9pm) sessions.","High-intensity, moving on the floor using the arms.","Time-outs and between sets.","An 11-day tournament: recovery and sleep between matches matter."],
+ "Wheelchair basketball":["Indoor; day, evening and late games finishing after 11pm.","High-intensity pushing; players with spinal cord injury can't sweat below their injury.","Time-outs, quarter and half breaks; spray bottles and fans courtside.","Late games cut into sleep before the next day."],
+ "Wheelchair fencing":["Indoor; day (9am–3pm) and evening (3:30–10:50pm) sessions.","Short, intense bouts in heavy kit and mask.","Mask off and cool between bouts.","Kit traps heat; long days at the venue."],
+ "Wheelchair rugby":["Indoor; day (9:30am–2:45pm) and evening (4:15–8:10pm) sessions.","Most players have tetraplegia and sweat very little: one of the highest heat risks of any indoor sport.","Spray and fans at every break; cooling vests on the bench.","Core temperature can keep rising even in air-conditioning; consider core-temperature monitoring in training."],
+ "Wheelchair tennis":["Outdoor hard courts at Carson; play runs 11:30am–9pm, through the afternoon peak.","Long matches with constant pushing; quad players sweat less.","Change of ends every two games: shade, ice towels and spray.","Hard courts get much hotter than the air in full sun."],
+ "3x3 basketball":["Outdoor court in the Valley, one of the hottest areas; afternoon to late-night sessions.","Short, very intense games.","Time-outs and between games.","Afternoon sessions in full sun on a hot court."],
+ "Archery":["Outdoor at Carson; mornings and evenings.","Low physical work but long exposure in sun.","Shade between ends.","Heat and sweat affect fine control."],
+ "Artistic gymnastics":["Indoor arena; day and evening sessions.","Short, intense routines.","Between rotations.","Travel and waiting in the heat."],
+ "Artistic swimming":["Outdoor pool at Long Beach; late-morning sessions.","Intense routines; the water cools during performance.","Shade on deck.","Long days in sun on deck."],
+ "Athletics (track and field)":["Outdoor stadium; morning and afternoon–evening sessions.","Distance races produce the most heat; warm-up and call areas are in the sun.","Pre-cool; cool in the call room and after racing.","Afternoon events start at 2pm, close to the daily peak."],
+ "Athletics (marathon)":["Early starts (about 7:15am) from Venice Beach.","Highest sustained heat production of any event.","Pre-cool; drinks and spray on course.","Conditions warm through the race; plan for a heat-wave day."],
+ "Athletics (race walk)":["Early morning (7:30am); course to be confirmed.","Long sustained effort.","Pre-cool; drinks and spray on course.","Check the course once announced."],
+ "Badminton":["Indoor; long day and evening sessions.","Fast repeated efforts.","Change of ends and intervals.","Air movement is kept low for the shuttle."],
+ "Baseball":["Outdoor at Dodger Stadium; day and night games.","Moderate, with long spells in the field.","Between innings in the dugout.","Day games in full sun; catchers in full gear."],
+ "Basketball":["Indoor arena; day, evening and late games.","High-intensity intermittent.","Time-outs and breaks.","Late games cut into sleep."],
+ "Beach volleyball":["Outdoor at Long Beach; morning, afternoon and evening sessions.","Intense rallies on sand in full sun.","Between sets and time-outs: shade and towels.","Hot sand in the afternoon; little shade on court."],
+ "BMX freestyle":["Outdoor in the Valley; late-morning sessions.","Short runs with long waits.","Shade between runs.","Ramps and surfaces heat in the sun."],
+ "BMX racing":["Outdoor in the Valley; late-morning sessions.","Short maximal races.","Shade between motos.","Hot track surface; helmets and full kit."],
+ "Boxing":["Indoor; day and evening sessions.","Intense bouts.","Between rounds.","Making weight."],
+ "Canoe slalom":["Outdoor whitewater in Oklahoma City; morning sessions.","Short intense runs.","Shade between runs.","Hot, humid Oklahoma summers: higher WBGT than Los Angeles."],
+ "Canoe sprint":["On the water at Marine Stadium; mornings.","Short maximal races.","Cool before launching and after racing.","Reflected sun off the water."],
+ "Cricket":["Outdoor in Pomona, inland; morning and evening sessions.","Long spells in the field; fast bowlers work hardest.","Drinks breaks and between overs.","Morning sessions run into the hotter part of the day."],
+ "Cycling road":["Road races and time trials, Venice to Griffith Park.","Long sustained efforts.","Feed zones; pre-cool and ice.","Hot tarmac inland; climbs with little airflow."],
+ "Cycling track":["Indoor velodrome at Carson.","Short maximal efforts.","Infield cooling between rounds.","Velodromes are kept warm for speed."],
+ "Diving":["Outdoor pool at the Rose Bowl, inland Pasadena; morning and afternoon sessions.","Short dives with long waits on deck and platforms.","Showers and shade between dives.","Afternoon sessions at a hot inland venue."],
+ "Equestrian":["Outdoor at Santa Anita, inland Arcadia; mornings and evenings.","Riders in jackets and helmets; horses carry a big heat load, especially in cross-country.","Shade and cooling before and after; jacket waivers on hot days.","Horses need their own cooling plan."],
+ "Fencing":["Indoor; day and evening sessions.","Intense bouts in heavy kit.","Mask off between bouts.","Kit traps heat."],
+ "Flag football":["Outdoor at Exposition Park; afternoon and evening sessions.","High-intensity sprints.","Time-outs and halves.","Afternoon games near the daily peak."],
+ "Football (soccer)":["Outdoor across seven US cities; kick-off times mostly still to be announced.","High-intensity running over 90+ minutes.","Half-time and drinks breaks.","Nashville, St. Louis and Oklahoma-like humid heat: the highest WBGT venues of the Games."],
+ "Golf":["Outdoor at Riviera; long rounds from 8am to 6:30pm.","Low to moderate work, but 4–5 hours in the sun.","Shade between shots; cold towels.","Caddies are exposed too."],
+ "Handball":["Indoor; three sessions a day.","High-intensity intermittent.","Time-outs and half-time.","Travel and waiting in the heat."],
+ "Hockey":["Outdoor at Carson; morning and evening sessions.","High-intensity running.","Quarter breaks; rolling substitutions.","Goalkeepers in full padding; artificial turf heats in the sun."],
+ "Judo":["Indoor; morning and afternoon sessions.","Intense grappling in a heavy gi.","Between contests.","Making weight."],
+ "Lacrosse":["Outdoor at Exposition Park; midday and evening sessions.","High-intensity running in helmets and pads.","Quarter breaks and time-outs.","Midday games near the daily peak."],
+ "Modern pentathlon":["Outdoor in the Valley; morning sessions.","Mixed events with a run at the end.","Between events.","The Valley is one of the hottest areas."],
+ "Mountain bike":["Outdoor at Industry Hills, inland; morning races.","Long, intense efforts on hills.","Feed zones; pre-cool.","Inland heat and ozone."],
+ "Open water swimming":["Belmont Shore, Long Beach; midday races.","Long sustained effort; warm sea water limits cooling.","Feeds during the race.","Sun exposure on the face and back for 2 hours."],
+ "Rhythmic gymnastics":["Indoor; afternoon and evening sessions.","Short, intense routines.","Between routines.","Travel and waiting in the heat."],
+ "Rowing":["On the water at Marine Stadium; mornings.","Hard 2,000 m races.","Pre-cool; cool straight after racing.","Reflected sun and little shade."],
+ "Rowing (coastal beach sprints)":["Belmont Shore; morning and afternoon sessions.","Sprint on the beach then row; repeated rounds.","Shade between rounds.","Hot sand and full sun."],
+ "Rugby sevens":["Outdoor at Carson; day and evening sessions.","Very intense 14-minute matches, several a day.","Half-time and between matches.","Repeated matches in one day stack up the heat load."],
+ "Sailing":["Belmont Shore and Port of LA; afternoon races (2–8pm).","Moderate to high, depending on the boat.","Between races on the water.","Long afternoons on the water with reflected sun."],
+ "Shooting":["Shotgun outdoors at Whittier Narrows (inland, hot); rifle and pistol indoors at Long Beach.","Low physical work.","Shade between rounds.","Shotgun is at one of the hottest, highest-ozone venues."],
+ "Skateboarding":["Outdoor in the Valley; morning and evening sessions.","Short runs with waits.","Shade between runs.","Concrete heats in the sun."],
+ "Softball":["Outdoor in Oklahoma City.","Moderate, with long spells in the field.","Between innings.","Hot, humid Oklahoma summers."],
+ "Sport climbing":["Outdoor wall in Long Beach; morning, afternoon and evening sessions.","Short intense climbs.","Isolation zones between climbs.","Holds heat in sun; sweaty hands."],
+ "Squash":["Universal Studios (setting to be confirmed); evening sessions.","Very intense rallies.","Between games.","Late finishes."],
+ "Surfing":["Trestles, San Clemente; long contest days (7:30am–6pm).","Paddling and riding in waves.","Between heats on the beach.","All-day sun exposure."],
+ "Swimming":["Indoor pool in Inglewood.","Intense races.","Swim-down pool.","Travel and waiting in the heat."],
+ "Table tennis":["Indoor; day and evening sessions.","Moderate.","Between games.","Late finishes."],
+ "Taekwondo":["Indoor; three sessions a day.","Intense bouts with protectors.","Between bouts.","Making weight."],
+ "Tennis":["Outdoor hard courts at Carson; day and night sessions.","Long matches with repeated sprints.","Change of ends: shade and ice towels.","Hard courts get much hotter than the air."],
+ "Trampoline":["Indoor arena; one day.","Short routines.","Between routines.","Travel and waiting."],
+ "Triathlon":["Venice Beach; early-morning races.","Sustained effort for 1–2 hours.","Cooling in transition; spray on course.","Road heats as the morning progresses."],
+ "Volleyball":["Indoor arena in Anaheim.","High-intensity intermittent.","Time-outs and between sets.","Travel distances to Anaheim."],
+ "Water polo":["Outdoor pool at Long Beach; three sessions a day.","Intense swimming and wrestling in water.","Breaks between quarters.","Sun on the bench and deck."],
+ "Weightlifting":["Indoor; afternoon and evening sessions.","Short lifts.","Warm-up room.","Making weight."],
+ "Wrestling":["Indoor; day and evening sessions.","Intense grappling.","Between bouts.","Making weight."]
+};
+/* athlete groups */
+const GRP={
+ tet:{n:"Spinal cord injury: tetraplegia or high lesion",s:"Tetraplegia / high SCI",why:"Little or no sweating and blood-flow control below the injury, so much of the body can't lose heat. Core temperature rises faster than in other athletes, at rest and in exercise, and can keep rising after exercise stops.",watch:["Maximum heart rate is limited, so heart rate is a poor guide to heat strain","Insensate skin can burn on hot chairs, seats, decks and tarmac without the athlete noticing","Early signs may be subtle: headache, flushing above the injury, fatigue, confusion"],cool:["External cooling replaces sweating: spray water on the skin with a fan, wet towels, cooling vests","Pre-cool before the warm-up and cool at every break, not only once hot","Use core-temperature sensors in training to learn each athlete's response","Heat acclimation responses are smaller, so lean more on cooling and timing","Never put ice directly on insensate skin"]},
+ para:{n:"Spinal cord injury: lower lesion, and other wheelchair users",s:"Paraplegia / wheelchair users",why:"Sweating works above the injury but not below it, so there is less skin to lose heat through. Risk is closer to other athletes than in tetraplegia, but still higher.",watch:["Hot chair frames, push rims and seats can burn insensate skin","Heat and sweat raise pressure-injury risk on seated areas","Holding back on fluids to manage bladder routines leads to dehydration"],cool:["Cool the upper body: neck, face, forearms, cooling vests","Shade and light-coloured covers for chairs between sessions","Plan fluid and bladder routines with support staff"]},
+ limb:{n:"Limb deficiency or amputation",s:"Limb deficiency",why:"Less skin surface to lose heat through, and moving with a prosthesis costs more energy, so more heat is produced.",watch:["Sweat in the socket and liner: skin breakdown, blisters and loss of suspension","The residual limb can swell in heat and change socket fit","Prosthetic parts heat up in the sun"],cool:["Spare liners and socks; dry the limb at breaks","Antiperspirant on the residual limb if the athlete already uses it (test before travel)","Cool the large skin areas that remain: neck, torso, arms"]},
+ cp:{n:"Cerebral palsy, brain injury and coordination impairments",s:"CP / brain injury",why:"Moving with spasticity or ataxia costs more energy, so more heat is produced at the same speed. Some athletes sweat differently, and heat can increase fatigue and spasticity.",watch:["Some medications reduce sweating (e.g. anticholinergics): check with support staff","Communication impairments can hide early symptoms, so staff should watch and check in","Balance and coordination get worse with fatigue"],cool:["Pre-cool and cool at breaks","A planned drinking routine, not thirst alone","Extra recovery time between sessions"]},
+ neuro:{n:"Multiple sclerosis and other neurological conditions",s:"MS / neurological",why:"In MS, even a small rise in core temperature (about 0.5°C) can temporarily worsen symptoms such as fatigue, weakness and blurred vision (Uhthoff's phenomenon).",watch:["Symptoms that flare in the heat are usually temporary but affect performance and safety","Some conditions and medications change sweating"],cool:["Pre-cooling is especially useful","Cooling vests and cold drinks during and after exercise","Train in the coolest part of the day"]},
+ vi:{n:"Vision impairment",s:"Vision impairment",why:"Thermoregulation is usually typical. The risk is practical: finding shade, fluids and cooling, and spotting heat illness, often relies on others.",watch:["Guides, pilots and callers carry the same heat load and need to be acclimatised too","Glare and light sensitivity with some eye conditions","Athletes with albinism burn quickly: strict sun protection"],cool:["Keep fluids and towels in fixed, known spots","Staff and guides bring cooling to the athlete","Brief athletes to report symptoms early"]},
+ ii:{n:"Intellectual impairment",s:"Intellectual impairment",why:"Thermoregulation is typical, but athletes may be less likely to recognise or report heat symptoms, or to follow a complex plan.",watch:["Drinking too little (or too much) without prompts","Changes in behaviour as an early sign of heat strain"],cool:["Simple routines: set times to drink and cool","Buddy checks","Visual cues such as a urine colour chart"]},
+ ss:{n:"Short stature",s:"Short stature",why:"Research is limited and thermoregulation is generally typical, but a smaller body gains heat faster from hot surroundings and sun.",watch:["Standard cooling kit (vests, towels) may not fit"],cool:["Fitted cooling garments","Shade and cooling as for other athletes"]}
+};
+const SG={"Blind football":["vi"],"Boccia":["cp","tet","neuro"],"Goalball":["vi"],"Para archery":["tet","para","limb","cp","neuro"],"Para athletics (track and field)":["para","tet","limb","cp","vi","ii","ss"],"Para athletics (marathon)":["para","tet","limb","vi"],"Para badminton":["para","limb","cp","ss"],"Para canoe":["para","limb","cp"],"Para climbing":["vi","limb","cp"],"Para cycling road":["tet","para","limb","cp","vi"],"Para cycling track":["limb","cp","vi"],"Para equestrian":["tet","para","cp","limb","vi","neuro"],"Para judo":["vi"],"Para powerlifting":["para","limb","cp","ss"],"Para rowing":["para","limb","cp","vi"],"Para swimming":["tet","para","limb","cp","vi","ii","ss","neuro"],"Para table tennis":["tet","para","limb","cp","ii","ss"],"Para taekwondo":["limb"],"Para triathlon":["para","limb","cp","vi"],"Shooting Para sport":["tet","para","limb","cp","neuro"],"Sitting volleyball":["limb","para"],"Wheelchair basketball":["para","limb","cp"],"Wheelchair fencing":["para","limb","cp"],"Wheelchair rugby":["tet","limb","cp","neuro"],"Wheelchair tennis":["para","tet","limb"]};
+const INLAND=new Set(["grif","val","univ","pas","arc","sem","ind","pom"]);
+
+const G={
+ p:{list:P,mon:7,mname:'Aug',full:'August',key:'aug',from:13,to:27,cer:[15,27],cerTxt:'Opening ceremony 15 Aug; closing ceremony 27 Aug (Coliseum).',sun:[6.3,19.6]},
+ o:{list:O,mon:6,mname:'Jul',full:'July',key:'jul',from:10,to:30,cer:[14,30],cerTxt:'Opening ceremony 14 Jul; closing ceremony 30 Jul. Football starts 10 Jul.',sun:[5.9,20.1]}
+};
+const SET={out:'Outdoor',in:'Indoor',water:'Outdoor (water)',tbc:'Setting to be confirmed'};
+const FL=[[18,'var(--g)','Green flag','Low risk'],[23,'var(--y)','Yellow flag','Moderate risk'],[28,'var(--r)','Red flag','High risk'],[99,'#1a1a1a','Black flag','Extreme risk']];
+const FLC=['#4caf50','#f2c200','#e2231b','#1a1a1a'];
+const flag=w=>FL.find(f=>w<f[0]);
+const fi=w=>FL.findIndex(f=>w<f[0]);
+const heat=t=>{const s=[[24,'#1c7fb8'],[26,'#3a9fcb'],[27.5,'#e9962b'],[29,'#e8701c'],[33,'#e2231b'],[36,'#9e1a14']];let c=s[0][1];for(const x of s)if(t>=x[0])c=x[1];return c};
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const slug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const LO=16,HI=32,pct=w=>Math.max(0,Math.min(100,(w-LO)/(HI-LO)*100));
+const $=id=>document.getElementById(id);
+const DW=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+const fmt=h=>{h=((h%24)+24)%24;let H=Math.floor(h),M=Math.round((h-H)*60);if(M===60){H++;M=0}if(H===0&&M===0)return'midnight';if(H===12&&M===0)return'noon';const ap=H>=12?'pm':'am';const h12=H%12||12;return h12+(M?':'+String(M).padStart(2,'0'):'')+ap};
+/* WBGT model */
+const rhOf=(T,Td)=>100*Math.exp(17.625*Td/(243.04+Td))/Math.exp(17.625*T/(243.04+T));
+const twOf=(T,R)=>T*Math.atan(0.151977*Math.sqrt(R+8.313659))+Math.atan(T+R)-Math.atan(R-1.676331)+0.00391838*R**1.5*Math.atan(0.023101*R)-4.686035;
+const wb=(T,Td)=>{Td=Math.min(Td,T);return 0.7*twOf(T,rhOf(T,Td))+0.3*T};
+const tAt=(h,hi,lo)=>{if(h<6)h+=24;return h<=15?lo+(hi-lo)*(1-Math.cos(Math.PI*(h-6)/9))/2:lo+(hi-lo)*(1+Math.cos(Math.PI*(h-15)/15))/2};
+let g='p',idx=0,vSel=0,gSel=null,hSel=15;
+
+function fill(){
+  $('sport').innerHTML=G[g].list.map((s,i)=>'<option value="'+i+'">'+esc(s[0])+'</option>').join('');
+  $('bP').setAttribute('aria-pressed',g==='p');$('bO').setAttribute('aria-pressed',g==='o');
+}
+function climate(a){return a&&(a[G[g].key]||null)}
+function model(key,c){
+  const a=A[key],dp=a.dp!=null?a.dp:(INLAND.has(key)?14:16),off=c[2]-wb(c[0],dp),[sr,ss]=G[g].sun;
+  return h=>{const T=tAt(h,c[0],c[1]),w=wb(T,dp)+off,s=Math.max(0,Math.sin(Math.PI*(h-sr)/(ss-sr)));return{T,w,s:h>sr&&h<ss?s:0}};
+}
+let cur=null;
+function drawDay(){
+  const s=$('fig'),W=s.clientWidth,H=s.clientHeight;if(!W||!cur)return;
+  const sess=cur.sess,lanes=[];sess.forEach(x=>{let l=lanes.findIndex(e=>e<=x[0]+.01);if(l<0){lanes.push(0);l=lanes.length-1}lanes[l]=x[1];x.lane=l});
+  const L=34,R=10,T=10,lh=22,B=26+(sess.length?lanes.length*lh+6:0),pw=W-L-R,ph=H-T-B;
+  const X=h=>L+(h-6)/18*pw,Y=w=>T+(1-(w-14)/(32-14))*ph;
+  let o='<defs><pattern id="hat" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3" height="6" fill="#e2231b" fill-opacity=".45"/></pattern></defs>';
+  [[14,18],[18,23],[23,28],[28,32]].forEach((b,i)=>{o+='<rect x="'+L+'" y="'+Y(b[1])+'" width="'+pw+'" height="'+(Y(b[0])-Y(b[1]))+'" fill="'+FLC[i]+'" fill-opacity="'+(i===3?.12:.16)+'"/>'});
+  [18,23,28].forEach(v=>{o+='<line x1="'+L+'" x2="'+(L+pw)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="currentColor" stroke-opacity=".18"/><text x="'+(L-6)+'" y="'+(Y(v)+4)+'" text-anchor="end">'+v+'</text>'});
+  sess.forEach(x=>{o+='<rect x="'+X(x[0])+'" y="'+T+'" width="'+(X(Math.min(x[1],24))-X(x[0]))+'" height="'+ph+'" fill="currentColor" fill-opacity=".06"/>'});
+  const pts=[];for(let h=6;h<=24.001;h+=.25)pts.push([h,cur.f(h)]);
+  if(!cur.indoor){let up='',dn='';pts.forEach(p=>{up+=(up?'L':'M')+X(p[0]).toFixed(1)+','+Y(p[1].w+4*p[1].s).toFixed(1)});pts.slice().reverse().forEach(p=>{dn+='L'+X(p[0]).toFixed(1)+','+Y(p[1].w+2*p[1].s).toFixed(1)});o+='<path d="'+up+dn+'Z" fill="url(#hat)"/>'}
+  o+='<path d="'+pts.map((p,i)=>(i?'L':'M')+X(p[0]).toFixed(1)+','+Y(p[1].w).toFixed(1)).join('')+'" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"'+(cur.indoor?' stroke-dasharray="6 5"':'')+'/>';
+  const step=W<520?6:3;for(let h=6;h<=24;h+=step)o+='<text x="'+X(h)+'" y="'+(T+ph+18)+'" text-anchor="'+(h===6?'start':h===24?'end':'middle')+'">'+fmt(h)+'</text>';
+  sess.forEach(x=>{const y=T+ph+28+x.lane*lh,x1=X(x[0]),x2=X(Math.min(x[1],24));o+='<rect x="'+x1+'" y="'+y+'" width="'+(x2-x1)+'" height="16" rx="8" fill="#e2231b"/>';const lab=fmt(x[0])+'–'+fmt(x[1]);if(x2-x1>lab.length*7+10)o+='<text x="'+((x1+x2)/2)+'" y="'+(y+12)+'" text-anchor="middle" style="fill:#fff;stroke:none">'+esc(lab)+'</text>'});
+  const p=cur.f(hSel),hx=X(hSel);
+  o+='<line x1="'+hx+'" x2="'+hx+'" y1="'+T+'" y2="'+(T+ph)+'" stroke="currentColor" stroke-width="1.5"/><circle cx="'+hx+'" cy="'+Y(p.w)+'" r="7" fill="'+FLC[fi(p.w)]+'" stroke="var(--bg)" stroke-width="3"/>';
+  s.innerHTML=o;
+  const f=flag(p.w),inS=cur.indoor?'':(p.s>0?'; in sun '+(p.w+2*p.s).toFixed(1)+'–'+(p.w+4*p.s).toFixed(1)+'°C':'; sun down');
+  const inSes=sess.filter(x=>hSel>=x[0]&&hSel<=x[1]).map(x=>x[2]);
+  $('read').innerHTML='<b>'+fmt(hSel)+'</b> · air '+p.T.toFixed(0)+'°C · WBGT '+p.w.toFixed(1)+'°C '+(cur.indoor?'outside':'in shade')+esc(inS)+' · '+f[2]+(inSes.length?' · <span style="color:var(--red);font-weight:700">'+esc(inSes.join(', '))+' session</span>':'');
+}
+function setHour(e){const s=$('fig'),r=s.getBoundingClientRect(),L=34,pw=r.width-L-10;let h=6+(e.clientX-r.left-L)/pw*18;h=Math.round(Math.max(6,Math.min(24,h))*4)/4;if(h!==hSel){hSel=h;drawDay()}}
+function renderDay(rows,name){
+  const ok=rows.map((r,i)=>({r,i})).filter(o=>o.r.c&&o.r.c[2]!=null);
+  if(!ok.length){$('vpick').innerHTML='';$('stats').innerHTML='';$('read').textContent='';$('fig').innerHTML='';$('sess').innerHTML='';$('figwrap').style.display='none';$('dayNote').textContent='No climate estimate is available for this venue yet.';return}
+  $('figwrap').style.display='';
+  if(!ok.some(o=>o.i===vSel)){const outs=ok.filter(o=>o.r.v[2]!=='in');const pool=outs.length?outs:ok;vSel=pool.reduce((a,b)=>b.r.c[2]>a.r.c[2]?b:a).i}
+  $('vpick').innerHTML=ok.length>1?ok.map(o=>'<button class="pill" type="button" data-v="'+o.i+'" aria-pressed="'+(o.i===vSel)+'">'+esc(o.r.v[0].replace(/ \(.*\)$/,''))+'</button>').join(''):'';
+  const r=rows[vSel],indoor=r.v[2]==='in';
+  const ses=(SES[name]||[]).map(x=>x.slice());
+  cur={f:model(r.v[1],r.c),indoor,sess:ses};
+  const at=h=>cur.f(h).w;
+  $('stats').innerHTML=(indoor?[[9,'9am'],[12,'Noon'],[15,'3pm'],[19,'7pm']]:[[9,'9am'],[15,'3pm'],[19,'7pm']]).map(([h,l])=>{const w=at(h);return'<div class="stat"><span>'+l+(indoor?' outside':' in shade')+'</span><b><i style="background:'+FLC[fi(w)]+'"></i>'+w.toFixed(1)+'°C</b></div>'}).join('')+(indoor?'':'<div class="stat"><span>3pm in direct sun</span><b><i style="background:'+FLC[fi(at(15)+3*cur.f(15).s)]+'"></i>'+(at(15)+2*cur.f(15).s).toFixed(0)+'–'+(at(15)+4*cur.f(15).s).toFixed(0)+'°C</b></div>');
+  $('dayLede').textContent=(indoor?'This venue is indoors, so the curve shows conditions outside it: transport, queues and any outdoor warm-up. ':'Typical WBGT hour by hour at '+r.v[0].replace(/ \(.*\)$/,'')+'. ')+'Red bars are this sport’s LA28 session times. Tap or drag across the chart to read any hour.';
+  $('sess').innerHTML=ses.map(x=>'<span class="chip">'+esc(x[2])+' <b>'+fmt(x[0])+'–'+fmt(x[1])+'</b></span>').join('');
+  $('dayNote').textContent=(SESNOTE[name]?SESNOTE[name]+' ':'')+(ses.length?'Session times are typical windows across the competition; individual events vary.':'Session times are not yet available.')+' Curve: typical day from climate normals. A heat-wave day sits several degrees higher.';
+  drawDay();
+}
+function renderGroups(name){
+  const ks=SG[name];
+  $('athletes').style.display=g==='p'?'':'none';$('navAth').style.display=g==='p'?'':'none';
+  if(g!=='p'||!ks)return;
+  if(!ks.includes(gSel))gSel=ks[0];
+  $('gpick').innerHTML=ks.map(k=>'<button class="pill" type="button" data-g="'+k+'" aria-pressed="'+(k===gSel)+'">'+esc(GRP[k].s)+'</button>').join('');
+  const q=GRP[gSel];
+  $('grp').innerHTML='<div class="grp"><div class="why"><h4>'+esc(q.n)+'</h4><p>'+esc(q.why)+'</p></div><div><h4>Watch for</h4><ul>'+q.watch.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div><div><h4>Cooling and planning</h4><ul>'+q.cool.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div></div>';
+}
+function render(){
+  const gm=G[g],s=gm.list[idx];if(!s)return;
+  $('sport').value=idx;
+  const [name,d1,d2,vs]=s;
+  $('sName').textContent=name;
+  const wd=d=>DW[new Date(Date.UTC(2028,gm.mon,d)).getUTCDay()];
+  $('sDates').textContent=d1===d2?wd(d1)+' '+d1+' '+gm.full+' 2028':wd(d1)+' '+d1+' to '+wd(d2)+' '+d2+' '+gm.full+' 2028 ('+(d2-d1+1)+' days)';
+  const rows=vs.map(v=>{const a=A[v[1]];return{v,a,c:climate(a)}});
+  const outs=rows.filter(r=>r.v[2]!=='in'&&r.c&&r.c[2]!=null);
+  const allIn=rows.every(r=>r.v[2]==='in');
+  const maxW=outs.length?Math.max(...outs.map(r=>r.c[2])):null;
+  if(allIn){$('vFlag').style.background='var(--mut)';$('vHead').textContent='Indoor: heat risk is mostly outside the venue';$('vSub').textContent='Travel, waiting areas and outdoor warm-ups are where the heat bites.'}
+  else if(maxW==null){$('vFlag').style.background='var(--mut)';$('vHead').textContent='Outdoor: venue climate not yet known';$('vSub').textContent='Expect shade WBGT of ~20°C at the coast to ~25°C inland on a typical afternoon.'}
+  else{const f=flag(maxW),fs=flag(maxW+3);$('vFlag').style.background=f[1];$('vHead').textContent=f[2]+' range in the shade ('+maxW.toFixed(1)+'°C)';$('vSub').textContent=f[3]+' on a typical afternoon'+(fs!==f?'; '+fs[2].toLowerCase()+' range in direct sun.':', rising in direct sun.')}
+  const segs=FL.map((f,i)=>{const a=i?FL[i-1][0]:LO,b=Math.min(f[0],HI);return '<i style="width:'+(pct(b)-pct(a))+'%;background:'+f[1]+'"></i>'}).join('');
+  let h='';
+  rows.forEach(r=>{
+    const lab='<div class="lab">'+esc(r.v[0])+'<small>'+esc(r.a?r.a.n:'Location TBC')+(r.v[3]?' · '+esc(r.v[3]):'')+'</small></div>';
+    let trk,val;
+    if(!r.c||r.c[2]==null){trk='<div class="trk">'+segs+'<div class="na">'+(r.v[2]==='in'?'Climate-controlled venue':'No estimate available')+'</div></div>';val='<div class="val">–</div>'}
+    else{const w=r.c[2],ind=r.v[2]==='in';
+      trk='<div class="trk">'+segs+(ind?'':'<div class="sun" style="left:'+pct(w+2)+'%;width:'+(pct(w+4)-pct(w+2))+'%"></div>')+'<div class="dot" style="left:'+pct(w)+'%;background:'+(ind?'var(--mut)':flag(w)[1])+'"></div></div>';
+      val='<div class="val">'+w.toFixed(1)+'°'+(ind?'<br><small style="font-weight:400;color:var(--mut)">outside</small>':'')+'</div>'}
+    h+=lab+trk+val;
+  });
+  h+='<div></div><div class="axis">'+[16,18,20,23,26,28,32].map(t=>'<span style="left:'+pct(t)+'%">'+t+'</span>').join('')+'</div><div></div>';
+  $('scale').innerHTML=h;
+  const la=rows.some(r=>r.a&&r.a.dp==null&&r.a.oz!=='o');
+  $('hwT').innerHTML='<b>On a heat-wave day</b><br>'+(la?'Inland highs can reach 38–44°C and shade WBGT ~27–30°C, so outdoor sessions can move into the red or black flag range.':'Hot, humid spells in these cities push WBGT above 28°C (black flag) outdoors, especially in the afternoon.');
+  const first=new Date(Date.UTC(2028,gm.mon,gm.from)).getUTCDay();
+  let c=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(x=>'<div class="wd">'+x+'</div>').join('');
+  for(let i=0;i<(first+6)%7;i++)c+='<div class="d x"></div>';
+  for(let d=gm.from;d<=gm.to;d++){const on=d>=d1&&d<=d2,ce=gm.cer.includes(d);c+='<div class="d'+(on?' on':'')+(ce?' cer':'')+'" aria-label="'+d+' '+gm.full+(on?', competition':'')+(ce?', ceremony':'')+'">'+d+'</div>'}
+  $('cal').innerHTML=c;
+  $('calNote').textContent=gm.full+' 2028; outlined days are ceremonies. '+gm.cerTxt;
+  $('venues').innerHTML=rows.map(r=>{
+    const oz=r.a?OZ[r.a.oz]:null,ch=[];
+    ch.push('<span class="chip">'+SET[r.v[2]]+'</span>');
+    if(r.c)ch.push('<span class="chip">'+gm.mname+' high <b style="color:'+heat(r.c[0])+'">'+r.c[0]+'°C</b> · low <b>'+r.c[1]+'°C</b></span>');
+    if(r.a&&r.a.dp)ch.push('<span class="chip">Dew point <b>'+r.a.dp+'°C</b></span>');
+    if(oz)ch.push('<span class="chip">Ozone: <b>'+oz[1]+'</b></span>');
+    return '<div class="v"><h4>'+esc(r.v[0])+'</h4><p>'+esc(r.a?r.a.n+' · climate station: '+r.a.st:'Location to be confirmed by LA28')+(r.v[3]?'. '+esc(r.v[3]):'')+'</p><div class="chips">'+ch.join('')+'</div>'+(oz?'<p style="margin-top:6px">'+esc(oz[2])+'</p>':'')+'</div>'}).join('');
+  renderDay(rows,name);
+  const pr=PRO[name]||['','','',''];
+  $('prof').innerHTML=[['Exposure',pr[0]],['Heat load',pr[1]],['Cooling chances',pr[2]],['Also watch',pr[3]]].filter(x=>x[1]).map(x=>'<div class="pc"><b>'+x[0]+'</b><p>'+esc(x[1])+'</p></div>').join('');
+  renderGroups(name);
+  const T=[],hasOut=rows.some(r=>r.v[2]!=='in'),hasWater=rows.some(r=>r.v[2]==='water'),humid=rows.some(r=>r.a&&r.a.dp>=17),ozMax=Math.max(-1,...rows.map(r=>r.a?OZ[r.a.oz][0]:-1));
+  if(hasOut)T.push(['Plan for the sun','LA summer skies are clear ~90% of the time. WBGT in direct sun runs ~2–4°C above the shade values shown, so build shade, cooling and pre-cooling into warm-ups and breaks.']);
+  if(maxW!=null&&maxW>=23)T.push(['Red-flag afternoons','Typical afternoons here reach 23°C WBGT or more. Where you can, train early, shorten warm-ups and have a cooling plan for every session.']);
+  if(hasOut)T.push(['Arrive acclimatised','Aim for 7–10 consecutive days of ~90-minute heat sessions before you travel; 14 days or more suits outdoor endurance and team sports.']);
+  if(allIn)T.push(['Mind the gaps','Indoor sport still means heat on buses, in queues and in outdoor warm-up or call areas. Carry fluids and cooling for transit.']);
+  if(hasWater)T.push(['On the water','Afternoon sea breezes help cooling at coastal venues, but there is little shade and reflected sun adds exposure. Cover up between races.']);
+  if(humid)T.push(['Humid heat','Dew points of 17–20°C limit sweat evaporation. Include humid heat sessions in your acclimatisation, not just dry heat.']);
+  if(ozMax>=1)T.push(['Air quality','Ozone peaks on hot, sunny afternoons. Athletes with asthma or allergic rhinitis should keep medication handy; train inland in the morning and check AirNow forecasts.']);
+  const vil=g==='p'?['26','17']:['25','17'];
+  T.push(['Sleep considerations','Athlete Village (UCLA, Westwood) is one of the coolest parts of LA (normal '+gm.full+' high '+vil[0]+'°C, low '+vil[1]+'°C). Aim for a bedroom of 17–19°C, with air-con set below 21°C.']);
+  $('tips').innerHTML=T.map(t=>'<div class="tip"><b>'+esc(t[0])+'</b><p>'+esc(t[1])+'</p></div>').join('');
+  const hash=g+'-'+slug(name);
+  if(location.hash!=='#'+hash&&!['#conditions','#day','#profile','#athletes','#team'].includes(location.hash)){try{history.replaceState(null,'','#'+hash)}catch(e){}}
+  try{localStorage.setItem('la28sport',hash)}catch(e){}
+  $('email').href=mailHref();
+  if(!$('sendBox').hidden)showBox();
+}
+function fromHash(hv){
+  const m=/^#?(p|o)-([a-z0-9-]+)$/.exec(hv||'');if(!m)return false;
+  const i=G[m[1]].list.findIndex(s=>slug(s[0])===m[2]);if(i<0)return false;
+  g=m[1];idx=i;vSel=-1;fill();render();return true;
+}
+const pick=(gg,i)=>{g=gg;idx=i;vSel=-1;hSel=15;fill();render()};
+$('bP').addEventListener('click',()=>{if(g!=='p')pick('p',4)});
+$('bO').addEventListener('click',()=>{if(g!=='o')pick('o',4)});
+$('sport').addEventListener('change',e=>{idx=+e.target.value;vSel=-1;render()});
+$('vpick').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b){vSel=+b.dataset.v;render()}});
+$('gpick').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(b){gSel=b.dataset.g;renderGroups(G[g].list[idx][0])}});
+const fig=$('fig');let drag=false;
+fig.addEventListener('pointerdown',e=>{drag=true;setHour(e)});
+fig.addEventListener('pointermove',e=>{if(drag||e.pointerType==='mouse')setHour(e)});
+window.addEventListener('pointerup',()=>{drag=false});
+fig.setAttribute('tabindex','0');
+fig.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){hSel=Math.max(6,Math.min(24,hSel+(e.key==='ArrowRight'?.5:-.5)));drawDay();e.preventDefault()}});
+const ro=new ResizeObserver(()=>drawDay());ro.observe($('figwrap'));
+window.addEventListener('hashchange',()=>fromHash(location.hash));
+const BASE=/^https?:$/.test(location.protocol)?location.origin+location.pathname:'https://claude.ai/artifact/Kv4MkdqR4A1N5eGpKhhqLn';
+const link=()=>BASE+'#'+g+'-'+slug(G[g].list[idx][0]);
+function msgParts(){const gm=G[g],s=gm.list[idx],[name,d1,d2,vs]=s;const ven=vs.map(v=>v[0]).join('; ');const dt=d1===d2?d1+' '+gm.full+' 2028':d1+'–'+d2+' '+gm.full+' 2028';return{subj:'LA28 conditions: '+name,body:name+' at LA28 ('+(g==='p'?'Paralympic':'Olympic')+' Games)\nDates: '+dt+'\nVenue: '+ven+'\n\nVenue heat, air quality and tips:\n'+link()+'\n'}}
+function mailHref(){const m=msgParts();return 'mailto:?subject='+encodeURIComponent(m.subj)+'&body='+encodeURIComponent(m.body)}
+function showBox(){const m=msgParts();$('msg').value='Subject: '+m.subj+'\n\n'+m.body;$('sendBox').hidden=false}
+function note(t){const n=$('shareNote');n.textContent=t;n.hidden=false;clearTimeout(note.t);note.t=setTimeout(()=>{n.hidden=true},6000)}
+$('email').addEventListener('click',()=>{$('email').href=mailHref();showBox()});
+$('copy').addEventListener('click',async()=>{const b=$('copy');try{await navigator.clipboard.writeText(link());b.textContent='Link copied'}catch(e){b.textContent='Copy failed';note('Copy this link: '+link());showBox()}setTimeout(()=>b.textContent='Copy link',2000)});
+$('copyMsg').addEventListener('click',async()=>{const b=$('copyMsg'),t=$('msg');try{await navigator.clipboard.writeText(t.value);b.textContent='Message copied'}catch(e){t.focus();t.select();b.textContent='Now press Copy'}setTimeout(()=>b.textContent='Copy message',2500)});
+$('msg').addEventListener('focus',e=>e.target.select());
+let saved=null;try{saved=localStorage.getItem('la28sport')}catch(e){}
+if(!fromHash(location.hash)&&!fromHash(saved))pick('p',4);
+}
+</script>
+</body>
+</html>
